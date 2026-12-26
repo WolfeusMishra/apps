@@ -3,11 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wolfeus LakeHouse | App downloads</title>
+<title>Wolfeus LakeHouse | Apps and projects</title>
 <style>
 *{box-sizing:border-box}body{margin:0;color:#16243b;background:#fff;font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
 header,main,footer{max-width:1040px;margin:auto;padding:0 5%}
 header,footer,.links,article{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
+nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto;font-size:1rem;font-weight:500}
+nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+article>div:first-child{max-width:38rem}
 header{padding-block:24px;font-size:1.2rem;font-weight:650}
 .mark{display:flex;align-items:center;justify-content:center;width:35px;height:35px;background:#005cb9;color:#fff;font-size:1.5rem;border-radius:8px 2px}
 .hero{background:#eef6ff;padding:clamp(22px,5vw,52px);border-radius:8px}
@@ -21,10 +24,18 @@ footer{padding-block:32px;font-size:.95rem}footer span{margin-right:auto}
 </style>
 </head>
 <body>
-<header><span class="mark" aria-hidden="true">W</span>Wolfeus LakeHouse</header>
+<header><span class="mark" aria-hidden="true">W</span>Wolfeus LakeHouse
+<nav aria-label="Sections">
+<a href="#downloads">Downloads</a>
+<a href="#tools">Tools</a>
+<a href="#games">Games</a>
+<a href="#early-builds">Early builds</a>
+</nav>
+</header>
 <main>
-<div class="hero"><h1>App downloads</h1><p>Free for personal, educational and commercial use.</p></div>
-<h2>Desktop apps</h2>
+<div class="hero"><h1>Apps and projects</h1><p>Download free apps, chat with Lyra, or explore upcoming projects.</p></div>
+<h2 id="downloads">Desktop downloads</h2>
+<p>Free for personal, educational and commercial use.</p>
 
 <article><div><h3>Retro-DARK <small>1.0.0</small></h3><p>Desktop suite for Windows</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Retro-DARK-Setup-1.0.0.exe">Windows x64 · 123 MB</a></div></article>
 
@@ -35,6 +46,47 @@ footer{padding-block:32px;font-size:.95rem}footer span{margin-right:auto}
 <article><div><h3>IncidentIQ <small>1.0.0</small></h3><p>Triage infrastructure incidents</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/IncidentIQ-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
 
 <article><div><h3>InfraDocs <small>1.0.0</small></h3><p>Search runbooks and find cited answers</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/InfraDocs-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
+<section id="tools">
+<h2>Tools</h2>
+<article>
+<div><h3>Lyra AI</h3><p>Chat with Lyra, the Wolfeus LakeHouse AI assistant.</p></div>
+<div class="links"><a href="https://opulent-sniffle-67q579xwjqg2r4j5-8000.app.github.dev/trigger">Open Lyra</a></div>
+</article>
+<article>
+<div><h3>Fieldscope</h3><p>Detect and track objects in a live camera feed using deep learning and computer vision.</p></div>
+<small>Project preview</small>
+</article>
+<article>
+<div><h3>Cyberbully Classifier</h3><p>Check a post or tweet for language that may indicate cyberbullying.</p></div>
+<small>Project preview</small>
+</article>
+<article>
+<div><h3>InfraQ</h3><p>An early infrastructure design engine that estimates capacity and assesses proposed data center layouts.</p></div>
+<small>Project preview</small>
+</article>
+</section>
+<section id="games">
+<h2>Games</h2>
+<article>
+<div><h3>Are You a Robot?</h3><p>Choose between two options and compare your answers with those of ChatGPT, Claude, and Gemini.</p></div>
+<small>Project preview</small>
+</article>
+<article>
+<div><h3>Frontiers Play</h3><p>Lead a country through a real-time strategy campaign and defend your territory.</p></div>
+<small>Project preview</small>
+</article>
+<article>
+<div><h3>Garry’s Night Shift Electrician</h3><p>Jump over sparking pavement and repair electrical cabinets before sunrise.</p></div>
+<small>Project preview</small>
+</article>
+</section>
+<section id="early-builds">
+<h2>Early builds</h2>
+<article>
+<div><h3>StreamBox</h3><p>An upcoming video discovery app for exploring live broadcasts, searching YouTube, and watching videos in one place.</p></div>
+<small>Upcoming</small>
+</article>
+</section>
 </main>
 <footer><span>© Anurag Mishra (Wolfeus)</span><a href="LICENSE">Proprietary license</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/SHA256SUMS.txt">SHA-256 checksums</a></footer>
 </body>
