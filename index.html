@@ -1,93 +1,184 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wolfeus LakeHouse | Apps and projects</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wolfeus LakeHouse | Apps and games</title>
+<link rel="icon" href="wolfeus.png" type="image/png">
 <style>
-*{box-sizing:border-box}body{margin:0;color:#16243b;background:#fff;font:1rem/1.55 "Segoe UI",system-ui,sans-serif}
-header,main,footer{max-width:1040px;margin:auto;padding:0 5%}
-header,footer,.links,article{display:flex;align-items:center;flex-wrap:wrap;gap:12px}
-nav{display:flex;flex-wrap:wrap;gap:12px 22px;margin-left:auto;font-size:1rem;font-weight:500}
-nav a{text-decoration:none}nav a:hover{text-decoration:underline}
-article>div:first-child{max-width:38rem}
-header{padding-block:24px;font-size:1.2rem;font-weight:650}
-.mark{display:flex;align-items:center;justify-content:center;width:35px;height:35px;background:#005cb9;color:#fff;font-size:1.5rem;border-radius:8px 2px}
-.hero{background:#eef6ff;padding:clamp(22px,5vw,52px);border-radius:8px}
-h1{margin:0;font-size:clamp(2rem,5vw,3.1rem);letter-spacing:-.04em;line-height:1.15}
-h2{margin:2rem 0 .6rem;font-size:1.45rem}h3{margin:0;font-size:1.18rem}
-p{margin:.4rem 0;color:#45556b}small{font-size:.89rem;font-weight:400;color:#51657e}
-article{border-top:1px solid #d7e0ec;justify-content:space-between;padding:1.2rem 0}
-.links a{padding:.55rem .9rem;background:#005cb9;color:white;font-weight:600;text-decoration:none;border-radius:4px}
-.links a:hover{background:#004388}a{color:#0055ab}a:focus-visible{outline:3px solid #df7100;outline-offset:3px}
-footer{padding-block:32px;font-size:.95rem}footer span{margin-right:auto}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{font:1rem/1.55 "Segoe UI",system-ui,sans-serif;color:#18202b;--blue:#005da9;--margin:clamp(22px,6vw,110px)}
+body,h1,h2,h3,p{margin:0}
+a{color:var(--blue);text-underline-offset:4px}
+a:focus-visible,select:focus-visible{outline:3px solid #db7100;outline-offset:4px}
+.wrap{max-width:1660px;margin:auto;padding-inline:var(--margin)}
+header,footer,.brand,nav,.actions,.links,.chooser{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
+header{min-height:74px;justify-content:space-between;padding-block:12px}
+.brand{font-size:1.22rem;letter-spacing:-.035em;font-weight:650;gap:10px}
+.brand,nav a,.actions a,.links a{text-decoration:none}
+.brand,nav a{color:#172431}
+nav a:hover,.actions a:hover,.links a:hover{text-decoration:underline}
+nav{font-size:.94rem;gap:2rem}
+.hero{background:#e8f2fa url(lakehouse.jpg) center / cover no-repeat}
+.hero .wrap{display:flex;align-items:center;min-height:clamp(350px,33vw,570px);padding-block:48px}
+.hero-copy{max-width:clamp(330px,42vw,610px)}
+h1{font-size:clamp(2.35rem,4.1vw,4.4rem);letter-spacing:-.045em;line-height:1.12;font-weight:600}
+.hero p{font-size:clamp(1rem,1.3vw,1.25rem);max-width:27em;margin-top:1rem;color:#23384b}
+.actions{margin-top:1.65rem;font-weight:600}
+.primary,.links a{display:inline-block;padding:.65rem 1.2rem;background:var(--blue);color:white;font-weight:600;border-radius:3px}
+.primary:hover,.links a:hover{background:#004a88}
+.catalog{padding-block:42px 66px}
+.chooser{justify-content:space-between;gap:14px;margin-bottom:26px}
+h2,label{font-size:clamp(1.7rem,2.25vw,2.15rem);letter-spacing:-.035em;font-weight:600}
+select{font:inherit;background:white;color:#1b2d40;border:1px solid #748395;padding:.65em 1em;border-radius:3px;min-width:215px;max-width:100%;cursor:pointer}
+.panel h2{font-size:1.45rem;margin:1.6rem 0 1rem}
+.panel>h2:first-child{margin-top:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
+article{display:flex;flex-direction:column;align-items:flex-start;gap:1.4rem;padding:clamp(22px,2vw,32px);border:1px solid #e1e6ec;box-shadow:0 3px 12px #1429370c}
+h3{font-weight:600;letter-spacing:-.025em;font-size:1.4rem;line-height:1.3}
+small{font-size:.88rem;color:#4f6072;font-weight:400}
+article p,.note{margin-top:.6rem;color:#445363}
+.links,.status{margin-top:auto}
+.links{gap:10px}
+.links a{font-size:.94rem;padding:.55rem .95rem}
+.status{font-weight:500}
+.note{margin-bottom:1.35rem}
+#streambox{background:#eef5fb;padding:clamp(24px,4vw,60px)}
+#streambox .grid{margin-top:24px}
+#streambox article{background:white;gap:12px}
+footer{border-top:1px solid #d9e1e8;padding-block:26px;font-size:.9rem;color:#475464}
+footer span{margin-right:auto}
+@media(max-width:900px){
+.hero{background-image:linear-gradient(90deg,#edf5fc 0%,#edf5fcaa 46%,transparent 72%),url(lakehouse.jpg);background-position:65% center}
+.hero-copy{max-width:50%}
+}
+@media(max-width:660px){
+header{gap:10px}
+nav{gap:1.2rem}
+.hero{background:#edf5fc url(lakehouse.jpg) right bottom / auto 190px no-repeat}
+.hero .wrap{padding-block:32px 220px}
+.hero-copy{max-width:100%}
+.catalog{padding-block:30px}
+.chooser{align-items:stretch;flex-direction:column}
+select{width:100%}
+}
 </style>
 </head>
 <body>
-<header><span class="mark" aria-hidden="true">W</span>Wolfeus LakeHouse
-<nav aria-label="Sections">
-<a href="#downloads">Downloads</a>
-<a href="#tools">Tools</a>
-<a href="#games">Games</a>
-<a href="#early-builds">Early builds</a>
-</nav>
+<header class="wrap">
+  <a class="brand" href="./"><img src="wolfeus.png" width="46" height="46" alt="">Wolfeus LakeHouse</a>
+  <nav aria-label="Main">
+    <a href="#downloads">Apps</a>
+    <a href="#streambox">StreamBox progress</a>
+  </nav>
 </header>
 <main>
-<div class="hero"><h1>Apps and projects</h1><p>Download free apps, chat with Lyra, or explore upcoming projects.</p></div>
-<h2 id="downloads">Desktop downloads</h2>
-<p>Free for personal, educational and commercial use.</p>
-
+  <div class="hero">
+    <div class="wrap">
+      <div class="hero-copy">
+        <h1>Apps for work and play</h1>
+        <p>Chat with Lyra, explore games, and download free tools for Windows and macOS.</p>
+        <div class="actions">
+          <a class="primary" href="#downloads">Browse apps</a>
+          <a href="https://opulent-sniffle-67q579xwjqg2r4j5-8000.app.github.dev/trigger">Open Lyra AI</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="catalog wrap">
+    <div class="chooser" id="browse">
+      <label for="category">Explore apps</label>
+      <select id="category">
+        <option value="downloads">Downloadable apps</option>
+        <option value="tools">Tools</option>
+        <option value="games">Games</option>
+      </select>
+    </div>
+    <section id="downloads" class="panel" aria-label="Downloadable apps">
+      <div class="grid">
 <article><div><h3>Retro-DARK <small>1.0.0</small></h3><p>Desktop suite for Windows</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Retro-DARK-Setup-1.0.0.exe">Windows x64 · 123 MB</a></div></article>
-
 <article><div><h3>Trufus <small>0.1.0-preview.5</small></h3><p>Create bootable USB drives</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-Windows-x64.exe">Windows x64</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-macOS-arm64.zip">Apple silicon</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-macOS-x64.zip">Intel Mac</a></div></article>
-<h2>Infrastructure tools</h2><p>These compiled packages require an Apple silicon Mac and Python 3.11. Extract the ZIP and follow START.txt to install dependencies and run the app.</p>
+      </div>
+      <h2>Infrastructure tools</h2>
+      <p class="note">For Apple silicon Macs with Python 3.11. Extract the ZIP and follow START.txt to install dependencies and run the app.</p>
+      <div class="grid">
 <article><div><h3>ArchiMate-AI <small>1.0.0</small></h3><p>Plan infrastructure capacity</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/ArchiMate-AI-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
-
 <article><div><h3>IncidentIQ <small>1.0.0</small></h3><p>Triage infrastructure incidents</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/IncidentIQ-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
-
 <article><div><h3>InfraDocs <small>1.0.0</small></h3><p>Search runbooks and find cited answers</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/InfraDocs-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
-<section id="tools">
-<h2>Tools</h2>
-<article>
+      </div>
+    </section>
+<section id="tools" class="panel" aria-labelledby="tools-heading">
+  <h2 id="tools-heading">Tools</h2>
+  <div class="grid">
+    <article>
 <div><h3>Lyra AI</h3><p>Chat with Lyra, the Wolfeus LakeHouse AI assistant.</p></div>
 <div class="links"><a href="https://opulent-sniffle-67q579xwjqg2r4j5-8000.app.github.dev/trigger">Open Lyra</a></div>
 </article>
-<article>
+    <article>
 <div><h3>Fieldscope</h3><p>Detect and track objects in a live camera feed using deep learning and computer vision.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
-<article>
+    <article>
 <div><h3>Cyberbully Classifier</h3><p>Check a post or tweet for language that may indicate cyberbullying.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
-<article>
+    <article>
 <div><h3>InfraQ</h3><p>An early infrastructure design engine that estimates capacity and assesses proposed data center layouts.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
+  </div>
 </section>
-<section id="games">
-<h2>Games</h2>
-<article>
+<section id="games" class="panel" aria-labelledby="games-heading">
+  <h2 id="games-heading">Games</h2>
+  <div class="grid">
+    <article>
 <div><h3>Are You a Robot?</h3><p>Choose between two options and compare your answers with those of ChatGPT, Claude, and Gemini.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
-<article>
+    <article>
 <div><h3>Frontiers Play</h3><p>Lead a country through a real-time strategy campaign and defend your territory.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
-<article>
+    <article>
 <div><h3>Garry’s Night Shift Electrician</h3><p>Jump over sparking pavement and repair electrical cabinets before sunrise.</p></div>
-<small>Project preview</small>
+<small class="status">Browser access offline</small>
 </article>
+  </div>
 </section>
-<section id="early-builds">
-<h2>Early builds</h2>
-<article>
-<div><h3>StreamBox</h3><p>An upcoming video discovery app for exploring live broadcasts, searching YouTube, and watching videos in one place.</p></div>
-<small>Upcoming</small>
-</article>
-</section>
+    <section id="streambox" class="panel">
+      <h2>StreamBox progress</h2>
+      <p>StreamBox is a video discovery prototype. Its latest preview adds interactive controls and corrected video details.</p>
+      <div class="grid">
+        <article><h3>Working in the prototype</h3><p>Browse popular videos, live broadcasts and four topic feeds. Search YouTube and watch videos in its embedded player.</p></article>
+        <article><h3>Still planned</h3><p>Planned features include StreamBox accounts, user uploads, live broadcasting and AI recommendations.</p></article>
+      </div>
+    </section>
+  </div>
 </main>
-<footer><span>© Anurag Mishra (Wolfeus)</span><a href="LICENSE">Proprietary license</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/SHA256SUMS.txt">SHA-256 checksums</a></footer>
+<footer class="wrap">
+  <span>© Anurag Mishra (Wolfeus)</span>
+  <a href="LICENSE">Proprietary license</a>
+  <a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/SHA256SUMS.txt">SHA-256 checksums</a>
+</footer>
+<script>
+const chooser = document.querySelector('.chooser');
+const category = document.getElementById('category');
+const panels = document.querySelectorAll('.panel');
+function showPanel() {
+  const target = location.hash.slice(1);
+  const selected = [...panels].find(panel => panel.id === target)?.id || 'downloads';
+  chooser.hidden = selected === 'streambox';
+  if (!chooser.hidden) category.value = selected;
+  for (const panel of panels) panel.hidden = panel.id !== selected;
+  if (target === selected) {
+    const destination = chooser.hidden ? document.getElementById(selected) : chooser;
+    destination.scrollIntoView();
+  }
+}
+category.addEventListener('change', () => { location.hash = category.value; });
+window.addEventListener('hashchange', showPanel);
+showPanel();
+</script>
 </body>
 </html>
