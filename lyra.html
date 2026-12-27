@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Open Lyra AI · Wolfeus LakeHouse</title>
+<style>
+body{font:1rem/1.55 system-ui;color:#18202b;display:grid;place-items:center;min-height:100dvh;margin:0;text-align:center}
+a{color:#005da9}
+</style>
+<main>
+<h1>Lyra AI</h1>
+<p role="status">Opening Lyra…</p>
+<a href="./">Back to Wolfeus LakeHouse</a>
+</main>
+<script>
+const launcher = document.querySelector('main').dataset.launcher
+if (launcher) {
+  location.replace(launcher)
+} else {
+  document.querySelector('p').textContent = 'Lyra is temporarily unavailable.'
+}
+</script>
+</html>
