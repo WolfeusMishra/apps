@@ -15,7 +15,9 @@ a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db
 .wrap{max-width:1660px;margin:auto;padding-inline:var(--margin)}
 header,footer,.brand,nav,.actions,.links,.chooser{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 header{min-height:74px;justify-content:space-between;padding-block:12px}
-.brand{font-size:1.22rem;letter-spacing:-.035em;font-weight:650;gap:10px}
+.brand{display:inline-flex;align-items:center}
+.brand img{display:block;width:170px;height:85px;object-fit:contain}
+@media(max-width:660px){.brand img{width:132px;height:66px}}
 .brand,nav a,.actions a,.links a{text-decoration:none}
 .brand,nav a{color:#172431}
 nav a:hover,.actions a:hover,.links a:hover{text-decoration:underline}
@@ -86,7 +88,7 @@ select{width:100%}
 </head>
 <body>
 <header class="wrap">
-  <a class="brand" href="./"><img src="wolfeus.png" width="46" height="46" alt="">Wolfeus LakeHouse</a>
+  <a class="brand" href="./"><img src="wolfeus-logo.png" width="220" height="110" alt="Wolfeus LakeHouse"></a>
   <nav aria-label="Main">
     <a href="#downloads">Apps</a>
     <a href="#games">Games</a>
