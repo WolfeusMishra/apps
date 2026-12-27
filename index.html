@@ -11,7 +11,7 @@
 :root{font:1rem/1.55 "Segoe UI",system-ui,sans-serif;color:#18202b;--blue:#005da9;--margin:clamp(22px,6vw,110px)}
 body,h1,h2,h3,p{margin:0}
 a{color:var(--blue);text-underline-offset:4px}
-a:focus-visible,select:focus-visible{outline:3px solid #db7100;outline-offset:4px}
+a:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #db7100;outline-offset:4px}
 .wrap{max-width:1660px;margin:auto;padding-inline:var(--margin)}
 header,footer,.brand,nav,.actions,.links,.chooser{display:flex;align-items:center;gap:1.25rem;flex-wrap:wrap}
 header{min-height:74px;justify-content:space-between;padding-block:12px}
@@ -44,6 +44,25 @@ article p,.note{margin-top:.6rem;color:#445363}
 .links a{font-size:.94rem;padding:.55rem .95rem}
 .status{font-weight:500}
 .note{margin-bottom:1.35rem}
+#games .grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,max(315px,30%)),1fr))}
+#games article{gap:1rem}
+.game-title{display:flex;gap:1rem;align-items:center}
+.game-title svg{flex:none}
+.game-title h3{font-size:1.27rem}
+#games article>p{margin:0}
+#games summary{cursor:pointer;color:var(--blue);font-size:.95rem;font-weight:600;width:fit-content}
+#games summary:hover{text-decoration:underline;text-underline-offset:4px}
+#games details p{font-size:.95rem}
+#games .links{gap:8px;padding-top:.35rem}
+#games .links a{padding:.65rem .85rem}
+#games .links a:first-child{padding-inline:1.35rem}
+#games .links a+a{background:white;color:var(--blue);box-shadow:inset 0 0 0 1px #96b9d6}
+#games .links a+a:hover{background:#eff7ff}
+@media(max-width:420px){
+  #games article{padding:18px}
+  #games .links a,#games .links a:first-child{padding-inline:.7rem;font-size:.89rem}
+  .game-title svg{width:52px;height:52px}
+}
 #streambox{background:#eef5fb;padding:clamp(24px,4vw,60px)}
 #streambox .grid{margin-top:24px}
 #streambox article{background:white;gap:12px}
@@ -70,6 +89,7 @@ select{width:100%}
   <a class="brand" href="./"><img src="wolfeus.png" width="46" height="46" alt="">Wolfeus LakeHouse</a>
   <nav aria-label="Main">
     <a href="#downloads">Apps</a>
+    <a href="#games">Games</a>
     <a href="#streambox">StreamBox progress</a>
   </nav>
 </header>
@@ -129,47 +149,93 @@ select{width:100%}
 </article>
   </div>
 </section>
-<section id="games" class="panel" aria-labelledby="games-heading">
-  <h2 id="games-heading">Games</h2>
-  <div class="grid">
-    <article>
-<div><h3>Are You a Robot?</h3><p>Choose between two options and compare your answers with those of ChatGPT, Claude, and Gemini.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/are-you-a-robot/">Play</a><a href="https://github.com/WolfeusMishra/are-you-a-robot/releases/latest/download/Are-You-A-Robot.apk">Android APK</a><a href="https://github.com/WolfeusMishra/are-you-a-robot/releases/latest/download/Are-You-A-Robot-Web.zip">Offline ZIP</a></div>
-</article>
-    <article>
-<div><h3>Frontiers Play</h3><p>Lead a country through a real-time strategy campaign and defend your territory.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/Frontiers-Play/">Play</a></div>
-</article>
-    <article>
-<div><h3>Garry’s Night Shift Electrician</h3><p>Jump over sparking pavement and repair electrical cabinets before sunrise.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/Garrys-Night-Shift-Electrician/">Play</a><a href="https://github.com/WolfeusMishra/Garrys-Night-Shift-Electrician/releases/download/v1.0.0/Garrys-Night-Shift-Electrician-v1.0.0.html">Offline HTML</a></div>
-</article>
-    <article>
-<div><h3>Snake Circuit</h3><p>Collect food and bonuses while steering your growing snake around the board.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/snake-circuit/">Play</a></div>
-</article>
-    <article>
-<div><h3>Star Patrol</h3><p>Dodge enemy fire and destroy alien ships in a space arcade game.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/star-patrol/">Play</a></div>
-</article>
-    <article>
-<div><h3>Brick Blitz</h3><p>Aim the ball with your paddle and clear six stages of bricks.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/brick-blitz/">Play</a></div>
-</article>
-    <article>
-<div><h3>Paddle Duel</h3><p>Face the computer or share a device with a friend. First to seven points wins.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/paddle-duel/">Play</a></div>
-</article>
-    <article>
-<div><h3>Sky Climber</h3><p>Jump from platform to platform and climb as high as you can.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/sky-climber/">Play</a></div>
-</article>
-    <article>
-<div><h3>Block Drop</h3><p>Rotate falling blocks and clear full rows in an endless puzzle.</p></div>
-<div class="links"><a href="https://wolfeusmishra.github.io/block-drop/">Play</a></div>
-</article>
-  </div>
-</section>
+    <section id="games" class="panel" aria-labelledby="games-heading">
+      <h2 id="games-heading">Games</h2>
+      <p class="note">Play all 9 games free in your browser. For offline play, download an HTML file and open it in your browser.</p>
+      <div class="grid">
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#153156"/><path d="M32 16v8" stroke="#82dcff" stroke-width="4"/><circle cx="32" cy="14" r="4" fill="#ffcc62"/><rect x="11" y="29" width="42" height="11" rx="3" fill="#65c3fa"/><rect x="15" y="21" width="34" height="28" rx="7" fill="#f6fbff"/><rect x="19" y="25" width="26" height="16" rx="5" fill="#16325b"/><path d="M26 30v6m12-6v6" stroke="#62fced" stroke-width="4"/><path stroke="#2397d2" stroke-width="2" d="M28 45h8"/></svg>
+          <div><small>Decision game</small><h3>Are You a Robot?</h3></div>
+        </div>
+        <p>Choose between two answers. See how often you agree with ChatGPT, Claude and Gemini across ten cases per round.</p>
+        <details><summary aria-label="How to play Are You a Robot?">How to play</summary><p>Pick a seat and choose one option for each case. Each match with a recorded AI answer earns a point. For offline play, unzip the download and open index.html.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/are-you-a-robot/" aria-label="Play Are You a Robot?">Play</a><a href="https://github.com/WolfeusMishra/are-you-a-robot/releases/latest/download/Are-You-A-Robot.apk" aria-label="Android APK for Are You a Robot?">Android APK</a><a href="https://github.com/WolfeusMishra/are-you-a-robot/releases/latest/download/Are-You-A-Robot-Web.zip" aria-label="Offline ZIP for Are You a Robot?">Offline ZIP</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#103e41"/><path fill="#368880" d="m10 19 15-6 14 6 15-6v32l-15 6-14-6-15 6z"/><path fill="#75b9a5" d="m10 19 15-6v32l-15 6zM39 19l15-6v32l-15 6z"/><path stroke="#fff6d1" stroke-width="3" d="M28 18v23"/><path fill="#ffce62" d="M30 18h17l-5 6 5 6H30z"/><path stroke="#fff6d1" stroke-width="3" d="M23 41h10"/></svg>
+          <div><small>Real-time strategy</small><h3>Frontiers Play</h3></div>
+        </div>
+        <p>Lead a country through a world campaign. Build your economy, move troops and defend your borders.</p>
+        <details><summary aria-label="How to play Frontiers Play">How to play</summary><p>Choose a country and drag its insignia onto a neighboring territory to send troops. Select your own land to upgrade it. Load the game online once to play offline in the same browser.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/Frontiers-Play/" aria-label="Play Frontiers Play">Play</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#382656"/><path d="M13 37c0-11 7-19 19-19s19 8 19 19z" fill="#ffb346"/><path d="M23 24v11m18-11v11" stroke="#ef8038" stroke-width="3"/><path fill="#ffda71" d="M28 15h8v21h-8zM10 37h44v6H10z"/><path fill="#ffe395" d="m33 29-12 19h9l-2 11 15-19h-9l4-11z" stroke="#382656" stroke-width="2.5"/></svg>
+          <div><small>Platformer</small><h3>Garry’s Night Shift Electrician</h3></div>
+        </div>
+        <p>Dodge sparks and repair electrical cabinets before 6 a.m. across 100 night shifts.</p>
+        <details><summary aria-label="How to play Garry’s Night Shift Electrician">How to play</summary><p>Move with A and D or the arrow keys. Press Space to jump and E to repair. On touchscreens, use the on-screen controls.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/Garrys-Night-Shift-Electrician/" aria-label="Play Garry’s Night Shift Electrician">Play</a><a href="https://github.com/WolfeusMishra/Garrys-Night-Shift-Electrician/releases/download/v1.0.0/Garrys-Night-Shift-Electrician-v1.0.0.html" aria-label="Offline HTML download for Garry’s Night Shift Electrician">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#20163e"/><path d="M13 46h30V34H19V19h11" stroke="#50ebb0" stroke-width="8" fill="none"/><path fill="#bcff4e" d="M25 12h14v14H25z"/><path fill="#20163e" d="M33 14h3v3h-3zm0 7h3v3h-3z"/><path fill="#ffda61" d="M48 12h7l-4 6h5L46 29l2-8h-5z"/></svg>
+          <div><small>Arcade</small><h3>Snake Circuit</h3></div>
+        </div>
+        <p>Steer through the grid to collect gold bolts. Grab the pink bonus before it disappears and avoid your tail.</p>
+        <details><summary aria-label="How to play Snake Circuit">How to play</summary><p>Swipe on the board or use the arrow keys or WASD to steer. Each bolt makes the snake longer and faster. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/snake-circuit/" aria-label="Play Snake Circuit">Play</a><a href="https://wolfeusmishra.github.io/snake-circuit/index.html" download="Snake-Circuit.html" aria-label="Offline HTML download for Snake Circuit">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#0e1c40"/><path fill="#ffbc52" d="M27 43h10v7h-3v6h-4v-6h-3z"/><path fill="#53e6ff" d="M13 27h4v7h4v-5h6v13H17v4h-4zm38 0h-4v7h-4v-5h-6v13h10v4h4z"/><path fill="#f6f9ff" d="M30 10h4v6h3v8h3v8h4v7h-8v4h-8v-4h-8v-7h4v-8h3v-8h3z"/><path fill="#3381f4" d="M30 22h4v5h3v6H27v-6h3z"/><path fill="#fc6e99" d="M13 14h3v7h-3zm35 0h3v7h-3z"/></svg>
+          <div><small>Space shooter</small><h3>Star Patrol</h3></div>
+        </div>
+        <p>Weave through alien fire with three lives. Every fourth wave brings a boss.</p>
+        <details><summary aria-label="How to play Star Patrol">How to play</summary><p>Drag anywhere on the playfield or use the arrow keys or WASD to steer. Your ship fires automatically. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/star-patrol/" aria-label="Play Star Patrol">Play</a><a href="https://wolfeusmishra.github.io/star-patrol/index.html" download="Star-Patrol.html" aria-label="Offline HTML download for Star Patrol">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#271942"/><path fill="#ff578d" d="M10 13h13v7H10zm16 0h12v7H26zm15 0h13v7H41z"/><path fill="#ffcc56" d="M10 23h13v7H10zm31 0h13v7H41z"/><path fill="#5effef" d="M16 46h32v6H16z"/><path d="m23 31 8 7" stroke="#826999" stroke-width="3"/><circle fill="#fff8e9" cx="32" cy="38" r="4"/></svg>
+          <div><small>Arcade</small><h3>Brick Blitz</h3></div>
+        </div>
+        <p>Clear six stages of bricks with three lives. Catch power-ups and hit silver bricks twice.</p>
+        <details><summary aria-label="How to play Brick Blitz">How to play</summary><p>Drag the paddle or move with A and D or the left and right arrow keys. Hit the ball near the edge of the paddle for a sharper angle. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/brick-blitz/" aria-label="Play Brick Blitz">Play</a><a href="https://wolfeusmishra.github.io/brick-blitz/index.html" download="Brick-Blitz.html" aria-label="Offline HTML download for Brick Blitz">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#151a44"/><path stroke="#747496" stroke-dasharray="4 4" stroke-width="2" d="M32 10v44"/><path fill="#54f8ee" d="M10 29h6v21h-6z"/><path fill="#ff659f" d="M48 14h6v21h-6z"/><path d="m24 39 11-6" stroke="#8986a4" stroke-width="3"/><circle cx="38" cy="31" r="4" fill="#fff9e7"/></svg>
+          <div><small>1 or 2 players</small><h3>Paddle Duel</h3></div>
+        </div>
+        <p>Challenge the computer or play a friend on the same device. First to seven points wins.</p>
+        <details><summary aria-label="How to play Paddle Duel">How to play</summary><p>Drag your paddle on your half of the court. On a keyboard, use W and S for the left paddle and the up and down arrows for the right. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/paddle-duel/" aria-label="Play Paddle Duel">Play</a><a href="https://wolfeusmishra.github.io/paddle-duel/index.html" download="Paddle-Duel.html" aria-label="Offline HTML download for Paddle Duel">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#172451"/><path fill="#63ffcc" d="M9 45h20v5H9z"/><path fill="#69dfff" d="M37 30h18v5H37z"/><path fill="#ffcf62" d="M12 14h15v5H12z"/><path d="M19 40v-6h4v-6h5v-5h4v-4h7v4h3v5h-6v4h-6v4h-5v4z" fill="#fff7df"/><path fill="#172451" d="M35 22h3v3h-3z"/><path fill="#ff5489" d="M26 23h9v5h-9zm-9-4h9v5h-9z"/></svg>
+          <div><small>Platformer</small><h3>Sky Climber</h3></div>
+        </div>
+        <p>Bounce between moving platforms and golden springboards to beat your highest climb.</p>
+        <details><summary aria-label="How to play Sky Climber">How to play</summary><p>Your climber jumps automatically. Hold either side of the screen to steer, or use A and D or the left and right arrow keys. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/sky-climber/" aria-label="Play Sky Climber">Play</a><a href="https://wolfeusmishra.github.io/sky-climber/index.html" download="Sky-Climber.html" aria-label="Offline HTML download for Sky Climber">Offline HTML</a></div>
+      </article>
+      <article>
+        <div class="game-title">
+          <svg aria-hidden="true" width="64" height="64" viewBox="0 0 64 64"><rect width="64" height="64" rx="10" fill="#211944"/><path fill="#62f6dc" d="M12 31h9v9h-9zm0 11h9v9h-9zm11 0h9v9h-9z"/><path fill="#ffcf62" d="M34 42h9v9h-9zm11 0h9v9h-9zm0-11h9v9h-9z"/><path fill="#ff6098" d="M18 12h9v9h-9zm11 0h9v9h-9zm11 0h9v9h-9zm-11 11h9v9h-9z"/></svg>
+          <div><small>Puzzle</small><h3>Block Drop</h3></div>
+        </div>
+        <p>Rotate the falling pieces and fill entire rows to clear them. The pace picks up every eight rows.</p>
+        <details><summary aria-label="How to play Block Drop">How to play</summary><p>Use the on-screen buttons or the arrow keys. Left and right move the piece, up rotates it and down lowers it. Space drops it instantly. Press P or Escape to pause.</p></details>
+        <div class="links"><a href="https://wolfeusmishra.github.io/block-drop/" aria-label="Play Block Drop">Play</a><a href="https://wolfeusmishra.github.io/block-drop/index.html" download="Block-Drop.html" aria-label="Offline HTML download for Block Drop">Offline HTML</a></div>
+      </article>
+      </div>
+    </section>
     <section id="streambox" class="panel">
       <h2>StreamBox progress</h2>
       <p>StreamBox is a video discovery prototype. Its latest preview adds interactive controls and corrected video details.</p>
