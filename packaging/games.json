@@ -1,0 +1,110 @@
+[
+  {
+    "repo": "are-you-a-robot",
+    "title": "Are You a Robot?",
+    "flavor": "areyouarobot",
+    "slug": "are-you-a-robot"
+  },
+  {
+    "repo": "Frontiers-Play",
+    "title": "Frontiers Play",
+    "flavor": "frontiersplay",
+    "slug": "frontiers-play"
+  },
+  {
+    "repo": "Garrys-Night-Shift-Electrician",
+    "title": "Garry's Night Shift Electrician",
+    "flavor": "garryelectrician",
+    "slug": "garrys-night-shift-electrician"
+  },
+  {
+    "repo": "snake-circuit",
+    "title": "Snake Circuit",
+    "flavor": "snakecircuit",
+    "slug": "snake-circuit"
+  },
+  {
+    "repo": "star-patrol",
+    "title": "Star Patrol",
+    "flavor": "starpatrol",
+    "slug": "star-patrol"
+  },
+  {
+    "repo": "brick-blitz",
+    "title": "Brick Blitz",
+    "flavor": "brickblitz",
+    "slug": "brick-blitz"
+  },
+  {
+    "repo": "paddle-duel",
+    "title": "Paddle Duel",
+    "flavor": "paddleduel",
+    "slug": "paddle-duel"
+  },
+  {
+    "repo": "sky-climber",
+    "title": "Sky Climber",
+    "flavor": "skyclimber",
+    "slug": "sky-climber"
+  },
+  {
+    "repo": "block-drop",
+    "title": "Block Drop",
+    "flavor": "blockdrop",
+    "slug": "block-drop"
+  },
+  {
+    "repo": "city-gozira-run",
+    "title": "City Gozira Run",
+    "flavor": "citygozirarun",
+    "slug": "city-gozira-run"
+  },
+  {
+    "repo": "not-fair",
+    "title": "Not Fair",
+    "flavor": "notfair",
+    "slug": "not-fair"
+  },
+  {
+    "repo": "chroma-rivals",
+    "title": "Chroma Rivals",
+    "flavor": "chromarivals",
+    "slug": "chroma-rivals"
+  },
+  {
+    "repo": "heat-engine",
+    "title": "Heat Engine",
+    "flavor": "heatengine",
+    "slug": "heat-engine"
+  },
+  {
+    "repo": "motorcycle-machina-tron",
+    "title": "Motorcycle Machina Tron",
+    "flavor": "motorcyclemachinatron",
+    "slug": "motorcycle-machina-tron"
+  },
+  {
+    "repo": "road-hopper",
+    "title": "Road Hopper",
+    "flavor": "roadhopper",
+    "slug": "road-hopper"
+  },
+  {
+    "repo": "neon-rooftops",
+    "title": "Neon Rooftops",
+    "flavor": "neonrooftops",
+    "slug": "neon-rooftops"
+  },
+  {
+    "repo": "maze-dash",
+    "title": "Maze Dash",
+    "flavor": "mazedash",
+    "slug": "maze-dash"
+  },
+  {
+    "repo": "bubble-pop",
+    "title": "Bubble Pop",
+    "flavor": "bubblepop",
+    "slug": "bubble-pop"
+  }
+]
