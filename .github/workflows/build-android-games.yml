@@ -3,7 +3,9 @@ on:
   workflow_dispatch:
   push:
     paths:
-      - 'packaging/**'
+      - 'packaging/games.json'
+      - 'packaging/prepare.mjs'
+      - 'packaging/android/**'
       - '.github/workflows/build-android-games.yml'
 permissions:
   contents: write
