@@ -1,0 +1,39 @@
+name: Build Windows wide games
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'packaging/windows/**'
+      - '.github/workflows/build-windows-games.yml'
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Install packager
+        run: npm install --prefix packaging/windows --no-audit --no-fund
+      - name: Build wide EXEs
+        run: node packaging/windows/build.mjs
+      - name: Check EXEs
+        shell: pwsh
+        run: |
+          $files = Get-ChildItem packaging/windows/artifacts/*.exe
+          if ($files.Count -ne 3) { throw "Expected 3 wide EXEs, found $($files.Count)" }
+      - uses: actions/upload-artifact@v4
+        with:
+          name: windows-wide-exes
+          path: packaging/windows/artifacts/*.exe
+          if-no-files-found: error
+      - name: Publish release
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release view game-apps-windows-v1 >/dev/null 2>&1 || gh release create game-apps-windows-v1 --title "Wide Windows games v1" --notes "16:9 Windows games by Wolfeus LakeHouse."
+          gh release upload game-apps-windows-v1 packaging/windows/artifacts/*.exe --clobber
