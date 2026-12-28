@@ -1,0 +1,25 @@
+{
+  "name": "lakehouse-game",
+  "version": "1.0.0",
+  "private": true,
+  "main": "main.js",
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.wolfeuslakehouse.game",
+    "productName": "LakeHouse Game",
+    "files": [
+      "main.js",
+      "game/**/*"
+    ],
+    "win": {
+      "target": "portable"
+    },
+    "artifactName": "game-windows.exe",
+    "directories": {
+      "output": "artifacts"
+    }
+  }
+}
