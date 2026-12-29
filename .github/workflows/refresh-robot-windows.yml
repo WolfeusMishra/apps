@@ -1,0 +1,30 @@
+name: Refresh Robot Windows game
+on:
+  push:
+    paths:
+      - '.github/workflows/refresh-robot-windows.yml'
+permissions:
+  contents: write
+jobs:
+  windows:
+    runs-on: windows-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Select game
+        shell: pwsh
+        run: |
+          $games = Get-Content packaging/games.json -Raw | ConvertFrom-Json
+          $games | Where-Object slug -eq 'are-you-a-robot' | ConvertTo-Json -AsArray -Depth 5 | Set-Content packaging/games.json
+      - name: Install packager
+        run: npm install --prefix packaging/windows --no-audit --no-fund
+      - name: Build EXE
+        run: node packaging/windows/build.mjs
+      - name: Publish corrected EXE
+        shell: bash
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload game-apps-windows-v1 packaging/windows/artifacts/are-you-a-robot-windows.exe --clobber
