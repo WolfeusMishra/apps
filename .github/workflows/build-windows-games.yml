@@ -24,7 +24,7 @@ jobs:
         shell: pwsh
         run: |
           $files = Get-ChildItem packaging/windows/artifacts/*.exe
-          if ($files.Count -ne 10) { throw "Expected 10 wide EXEs, found $($files.Count)" }
+          if ($files.Count -ne 18) { throw "Expected 18 wide EXEs, found $($files.Count)" }
       - uses: actions/upload-artifact@v4
         with:
           name: windows-wide-exes

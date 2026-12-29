@@ -5,10 +5,9 @@ import {fileURLToPath} from 'node:url';
 import {execFileSync} from 'node:child_process';
 const root=path.dirname(fileURLToPath(import.meta.url));
 const games=JSON.parse(fs.readFileSync(new URL('../games.json',import.meta.url),'utf8'));
-const wide=new Set(['are-you-a-robot','Frontiers-Play','Garrys-Night-Shift-Electrician','snake-circuit','paddle-duel','city-gozira-run','not-fair','chroma-rivals','heat-engine','motorcycle-machina-tron']);
 const responsive=new Set(['are-you-a-robot','Frontiers-Play','Garrys-Night-Shift-Electrician']);
 const base=JSON.parse(fs.readFileSync(path.join(root,'package.json'),'utf8'));
-for(const game of games.filter(g=>wide.has(g.repo))){
+for(const game of games){
   const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'lakehouse-wide-'));
   try{
     execFileSync('git',['clone','--depth','1','https://github.com/WolfeusMishra/'+game.repo+'.git',tmp],{stdio:'inherit'});
