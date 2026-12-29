@@ -3,7 +3,8 @@
     "repo": "are-you-a-robot",
     "title": "Are You a Robot?",
     "flavor": "areyouarobot",
-    "slug": "are-you-a-robot"
+    "slug": "are-you-a-robot",
+    "assetRevision": 2
   },
   {
     "repo": "Frontiers-Play",
