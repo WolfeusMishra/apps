@@ -1,0 +1,55 @@
+{
+  "name": "reena-desktop-pet",
+  "version": "1.0.0",
+  "description": "Reena, the fluffy black desktop cat",
+  "author": "Wolfeus LakeHouse",
+  "private": true,
+  "main": "main.cjs",
+  "scripts": {
+    "icons": "node prepare.cjs",
+    "start": "electron .",
+    "test": "node --test behavior.test.cjs",
+    "dist": "electron-builder --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "26.0.12",
+    "@napi-rs/canvas": "0.1.80"
+  },
+  "build": {
+    "appId": "com.wolfeuslakehouse.reena.pet",
+    "productName": "Reena",
+    "copyright": "Copyright © Wolfeus LakeHouse",
+    "artifactName": "Reena-${version}-${os}-${arch}.${ext}",
+    "files": [
+      "main.cjs",
+      "behavior.cjs",
+      "preload.cjs",
+      "index.html",
+      "renderer.js",
+      "cat.js",
+      "tray.png"
+    ],
+    "win": {
+      "target": "nsis",
+      "icon": "build/icon.png"
+    },
+    "nsis": {
+      "oneClick": false,
+      "perMachine": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "shortcutName": "Reena"
+    },
+    "mac": {
+      "target": "dmg",
+      "category": "public.app-category.entertainment",
+      "icon": "build/icon.png",
+      "extendInfo": {
+        "LSUIElement": true
+      },
+      "hardenedRuntime": true,
+      "notarize": false, "identity": "-"
+    }
+  }
+}

@@ -1,0 +1,16 @@
+const fs = require("node:fs");
+const {createCanvas, Path2D} = require("@napi-rs/canvas");
+global.Path2D = Path2D;
+const drawCat = require("./cat.js");
+const cat = createCanvas(440, 340);
+drawCat(cat.getContext("2d"), {mode:"walk", facing:1, age:0, moving:false});
+const icon = createCanvas(512, 512);
+const ctx = icon.getContext("2d");
+ctx.fillStyle = "#b7d64f";
+ctx.beginPath();
+ctx.roundRect(0, 0, 512, 512, 112);
+ctx.fill();
+ctx.drawImage(cat, 167, 12, 244, 244, 14, 14, 484, 484);
+fs.mkdirSync("build", {recursive:true});
+fs.writeFileSync("build/icon.png", icon.toBuffer("image/png"));
+fs.writeFileSync("tray.png", icon.toBuffer("image/png"));
