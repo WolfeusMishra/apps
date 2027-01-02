@@ -3,14 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="reena-host" content="">
 <title>REENA · Wolfeus LakeHouse</title>
 <link rel="icon" href="../wolfeus.png">
 <style>
 *{box-sizing:border-box}
 [hidden]{display:none!important}
 :root{font:16px/1.5 system-ui,sans-serif;color:#20223c;background:#f6f6fb;--accent:#5e43bd;--muted:#595b73;--border:#dcddea}
-body{max-width:1020px;margin:auto;padding:0 clamp(18px,5vw,46px) 40px}
+body{max-width:1060px;margin:auto;padding:0 clamp(18px,5vw,46px) 40px}
 header,.row,.controls{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
 header{justify-content:space-between;padding:24px 0;border-bottom:1px solid var(--border)}
 header a{display:flex;align-items:center;gap:12px;text-decoration:none;color:inherit;font-weight:650}
@@ -41,40 +40,66 @@ output{float:right;color:var(--accent);font-variant-numeric:tabular-nums}
 #record{margin-top:14px}
 #record[aria-pressed=true]{color:#aa2336;background:#ffeff1}
 @media(max-width:680px){.grid{grid-template-columns:1fr}section{padding:20px}.controls{display:grid}#convert{width:100%}}
+body{background:radial-gradient(ellipse at 84% 20%,#25293a 0,transparent 43%)}
+:root{background:#101119;color:#f4f4fc;--accent:#d1f877;--muted:#b4b6c8;--border:#353744;color-scheme:dark}
+header{padding:18px 0}
+header img{background:#f8f8f9;border-radius:4px;padding:3px}
+.hero{display:grid;grid-template-columns:1fr 1fr;align-items:center;min-height:205px}
+h1{margin:0 0 8px;font-size:clamp(50px,7vw,78px);letter-spacing:-.055em}
+.subtitle{color:#c8c9d9;margin:0;line-height:1.4;font-size:clamp(15px,1.7vw,19px)}
+.stage{position:relative;height:190px;min-width:0;overflow:hidden;background:radial-gradient(ellipse at 60% 57%,#9bcf5c15,transparent 70%)}
+#pet{position:absolute;bottom:0;left:0;display:block;padding:0;border:0;width:min(215px,100%);background:transparent;cursor:pointer}
+#pet canvas{width:100%;display:block}
+#motion{background:transparent;color:var(--muted);padding:3px 0;border:0;font-size:13px}
+section{background:#191b26;padding:25px;border-radius:19px}
+h2{font-size:21px}
+input::file-selector-button,button,.download{background:#252834;color:#e0e2ef;border:1px solid #444759}
+input::file-selector-button:hover,button:hover:enabled,.download:hover{background:#333646}
+input[type=range]{margin:14px 0 0}
+#convert{background:var(--accent);color:#17220c;min-width:180px;border:none}
+#convert:hover:enabled{background:#e1ffa5}
+#convert:disabled{background:#343745;color:#b9bbcc}
+#status{color:#e4e5ef}
+.controls{align-items:center;gap:28px}
+.note{font-size:14px;margin:0;max-width:780px}
+@media(max-width:680px){.hero{grid-template-columns:1fr 42%;min-height:165px}.stage{height:145px}.controls{gap:16px}section{padding:20px}header{gap:6px}header a{font-size:14px}header img{width:44px;height:28px}}
+@media(max-width:420px){.hero{grid-template-columns:1fr 39%}h1{font-size:42px}.stage{height:125px}.subtitle{font-size:14px}#motion{font-size:11px}header a{gap:7px}}
 </style>
 </head>
 <body>
-<header><a href="../#tools"><img src="../wolfeus-logo.png" alt="">Wolfeus LakeHouse</a></header>
+<header><a href="../#tools"><img src="../wolfeus-logo.png" alt="">Wolfeus LakeHouse</a><button id="motion">Pause animation</button></header>
 <main>
-<h1>REENA</h1>
-<p class="subtitle">Retrieval Engine for Enhanced Neural Audio</p>
+<div class="hero"><div><h1>REENA</h1>
+<p class="subtitle">Retrieval Engine for Enhanced Neural Audio</p></div>
+<div class="stage"><button id="pet" aria-label="Pet the black cat"><canvas width="440" height="340"></canvas></button></div></div>
 <div class="grid">
 <section>
 <h2>RVC voice model</h2>
-<p>Choose a ZIP or a .pth file with an optional .index file.</p>
-<input type="file" id="model" aria-label="RVC voice model" multiple accept=".zip,.pth,.index">
+<p>Choose an RVC v2 .pth, .onnx or ZIP. Index files are skipped.</p>
+<input type="file" id="model" aria-label="RVC voice model" accept=".zip,.pth,.onnx" autocomplete="off">
 <p id="modelName" role="status"></p>
 </section>
 <section>
 <h2>Voice recording</h2>
-<p>Upload a speech clip or record up to 60 seconds.</p>
-<input type="file" id="clip" aria-label="Upload voice recording" accept="audio/*,.wav,.mp3,.m4a,.flac,.webm">
+<p>Choose a speech clip or record up to 60 seconds.</p>
+<input type="file" id="clip" aria-label="Choose voice recording" autocomplete="off" accept="audio/*,.wav,.mp3,.m4a,.flac,.webm">
 <button id="record" aria-pressed="false">Record voice</button>
 <p id="takeName" role="status"></p>
 <audio id="preview" controls hidden></audio>
 </section>
 </div>
 <div class="controls">
-<label>Pitch shift <output id="pitchValue">0 semitones</output><input id="pitch" type="range" min="-12" max="12" value="0"></label>
-<label>Index strength <output id="strengthValue">50%</output><input id="strength" type="range" min="0" max="100" step="5" value="50" disabled></label>
+<label>Pitch shift <output id="pitchValue">0 semitones</output><input id="pitch" autocomplete="off" type="range" min="-12" max="12" value="0"></label>
 <button id="convert" disabled>Convert voice</button>
 </div>
-<p id="status" role="status">Conversion is offline until the Python service is connected. You can select a model and listen to your recording here.</p>
+<p id="status" role="status">Choose an RVC v2 model and a recording.</p>
+<p class="note">Your voice model and recording stay in this tab. The first conversion downloads about 740 MB of shared models. Refreshing clears your files and result.</p>
 <section id="result" hidden>
 <div class="row"><h2>Converted voice</h2><a id="download" class="download" download="REENA.wav">Download WAV</a></div>
 <audio id="converted" controls></audio>
 </section>
 </main>
-<script src="reena.js"></script>
+<script src="cat.js"></script>
+<script src="browser.js"></script>
 </body>
 </html>
