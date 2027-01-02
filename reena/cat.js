@@ -87,7 +87,7 @@ function draw(now) {
   shape("M-5 16 Q0 13 5 16 L1 20 Q0 21 -1 20Z", "#b58391");
   shape("M0 20 Q-2 26 -8 23 M0 20 Q2 26 8 23", null, "#77717c", 1.2);
   ctx.restore();
-  if (petted) shape("M106 26 C80 8 100 2 106 12 C117 0 130 14 106 26Z", "#d0ef79");
+  if (petted) shape("M79 43 C51 23 67 18 79 30 C94 17 100 31 79 43Z", "#d0ef79");
   requestAnimationFrame(draw);
 }
 pet.onclick = () => { petUntil = performance.now() + 1400; };
