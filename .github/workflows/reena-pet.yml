@@ -42,3 +42,33 @@ jobs:
             packaging/reena-pet/dist/*.dmg
           if-no-files-found: error
           retention-days: 30
+  publish:
+    if: github.ref == 'refs/heads/main'
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: Reena-test-*
+          merge-multiple: true
+          path: installers
+      - name: Publish the versioned desktop test builds
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          set -euo pipefail
+          tag=reena-pet-v1.0.0
+          files=(Reena-1.0.0-win-x64.exe Reena-1.0.0-mac-arm64.dmg Reena-1.0.0-mac-x64.dmg)
+          cd installers
+          for file in "${files[@]}"; do test -s "$file"; done
+          sha256sum "${files[@]}" > SHA256SUMS.txt
+          if gh release view "$tag" >/dev/null 2>&1; then
+            echo "Version $tag already exists. Published files are immutable."
+            exit 0
+          fi
+          gh release create "$tag" "${files[@]}" SHA256SUMS.txt --target "$GITHUB_SHA" \
+            --prerelease --title "Reena Cat · Desktop pet 1.0.0 test build" \
+            --notes "Reena Cat by Wolfeus LakeHouse. Desktop pet for Windows x64 and macOS (Apple silicon and Intel). These test builds have no verified publisher signature or Apple notarization. Your operating system may display a warning."
