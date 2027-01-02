@@ -35,7 +35,7 @@ h1{font-size:clamp(2.35rem,4.1vw,4.4rem);letter-spacing:-.045em;line-height:1.12
 h2,label{font-size:clamp(1.7rem,2.25vw,2.15rem);letter-spacing:-.035em;font-weight:600}
 select{font:inherit;background:white;color:#1b2d40;border:1px solid #748395;padding:.65em 1em;border-radius:3px;min-width:215px;max-width:100%;cursor:pointer}
 .panel h2{font-size:1.45rem;margin:1.6rem 0 1rem}
-.panel>h2:first-child{margin-top:0}
+.panel>h2:first-child,#desktop-apps[hidden]+h2{margin-top:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:22px}
 article{display:flex;flex-direction:column;align-items:flex-start;gap:1.4rem;padding:clamp(22px,2vw,32px);border:1px solid #e1e6ec;box-shadow:0 3px 12px #1429370c}
 h3{font-weight:600;letter-spacing:-.025em;font-size:1.4rem;line-height:1.3}
@@ -99,10 +99,10 @@ select{width:100%}
   <div class="hero">
     <div class="wrap">
       <div class="hero-copy">
-        <h1>Apps for work and play</h1>
-        <p>Play games in your browser, try AI tools, and download free apps for Windows and macOS.</p>
+        <h1>Apps and AI tools</h1>
+        <p>Plan data centre capacity, triage incidents, and search runbooks with AI tools from Wolfeus LakeHouse.</p>
         <div class="actions">
-          <a class="primary" href="#games">Play games</a>
+          <a class="primary" href="#infrastructure">Infrastructure tools</a>
           <a href="https://lakehouse-wake.anurag-mishra-0220.workers.dev/lyra">Open Lyra</a>
         </div>
       </div>
@@ -113,16 +113,17 @@ select{width:100%}
       <label for="category">Explore apps</label>
       <select id="category">
         <option value="downloads">Downloadable apps</option>
+        <option value="infrastructure">Infrastructure tools</option>
         <option value="tools">Tools</option>
         <option value="games">Games</option>
       </select>
     </div>
     <section id="downloads" class="panel" aria-label="Downloadable apps">
-      <div class="grid">
+      <div class="grid" id="desktop-apps">
 <article><div><h3>Retro-DARK <small>1.0.0</small></h3><p>Desktop suite for Windows</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Retro-DARK-Setup-1.0.0.exe">Windows x64 · 123 MB</a></div></article>
 <article><div><h3>Trufus <small>0.1.0-preview.5</small></h3><p>Create bootable USB drives</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-Windows-x64.exe">Windows x64</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-macOS-arm64.zip">Apple silicon</a><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/Trufus-macOS-x64.zip">Intel Mac</a></div></article>
       </div>
-      <h2>Infrastructure tools</h2>
+      <h2 id="infrastructure">Infrastructure tools</h2>
       <p class="note">For Apple silicon Macs with Python 3.11. Extract the ZIP and follow START.txt to install dependencies and run the app.</p>
       <div class="grid">
 <article><div><h3>ArchiMate-AI <small>1.0.0</small></h3><p>Plan infrastructure capacity</p></div><div class="links"><a href="https://github.com/WolfeusMishra/apps/releases/download/downloads-1/ArchiMate-AI-v1.0.0.zip">Apple silicon · ZIP</a></div></article>
@@ -135,7 +136,7 @@ select{width:100%}
   <div class="grid">
     <article>
 <div><h3>REENA</h3><p>Retrieval Engine for Enhanced Neural Audio. Upload an RVC voice model and a recording to hear your words in the model’s voice.</p></div>
-<div class="links"><a href="https://codespaces.new/WolfeusMishra/Project-Reena?quickstart=1">Open REENA</a><a href="https://colab.research.google.com/github/WolfeusMishra/Project-Reena/blob/main/Reena.ipynb">Colab notebook</a></div>
+<div class="links"><a href="https://codespaces.new/WolfeusMishra/Project-Reena?quickstart=1">Open REENA</a></div>
 </article>
     <article>
 <div><h3>Lyra</h3><p>Chat with Lyra in your browser. Startup may take a minute after inactivity.</p></div>
@@ -270,12 +271,16 @@ select{width:100%}
 const chooser = document.querySelector('.chooser');
 const category = document.getElementById('category');
 const panels = document.querySelectorAll('.panel');
+const desktopApps = document.getElementById('desktop-apps');
 function showPanel() {
   const target = location.hash.slice(1);
-  const selected = [...panels].find(panel => panel.id === target)?.id || 'downloads';
+  const infrastructureOnly = target === 'infrastructure';
+  const selected = infrastructureOnly ? target : [...panels].find(panel => panel.id === target)?.id || 'downloads';
+  desktopApps.hidden = infrastructureOnly;
   chooser.hidden = selected === 'streambox';
   if (!chooser.hidden) category.value = selected;
-  for (const panel of panels) panel.hidden = panel.id !== selected;
+  const activePanel = infrastructureOnly ? 'downloads' : selected;
+  for (const panel of panels) panel.hidden = panel.id !== activePanel;
   if (target === selected) {
     const destination = chooser.hidden ? document.getElementById(selected) : chooser;
     destination.scrollIntoView();
