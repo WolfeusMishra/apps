@@ -145,7 +145,14 @@ convert.onclick = async () => {
     const engine = await import(RVC);
     if (!engine.isWorkerSupported()) throw new Error("This browser does not support Web Workers. Try a recent desktop browser.");
     const voice = await getVoice(model.files[0]);
-    const {audio, sampleRate} = await engine.prepareInputAudio(take);
+    const sampleRate = 16000;
+    const decoder = new OfflineAudioContext(1, 1, sampleRate);
+    const pcm = await decoder.decodeAudioData(await take.arrayBuffer());
+    const audio = new Float32Array(pcm.length);
+    for (let channel = 0; channel < pcm.numberOfChannels; channel++) {
+      const data = pcm.getChannelData(channel);
+      for (let i = 0; i < pcm.length; i++) audio[i] += data[i] / pcm.numberOfChannels;
+    }
     if (audio.length < sampleRate) throw new Error("Use at least one second of speech.");
     if (audio.length > 60 * sampleRate) throw new Error("Choose a recording of 60 seconds or less.");
     sharedModels ??= prepareModels().catch(error => {
