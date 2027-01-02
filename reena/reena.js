@@ -38,7 +38,7 @@ function setTake(file) {
 model.onchange = refresh;
 clip.onchange = () => setTake(clip.files[0]);
 pitch.oninput = () => {
-  el("pitchValue").textContent = pitch.value + " semitones";
+  el("pitchValue").textContent = pitch.value + (Math.abs(Number(pitch.value)) === 1 ? " semitone" : " semitones");
   refresh();
 };
 strength.oninput = () => {
